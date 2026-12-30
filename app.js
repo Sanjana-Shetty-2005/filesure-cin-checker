@@ -40,13 +40,13 @@ function validateIdentifier(raw) {
     result.explanation = 'LLPIN structure is valid. State, incorporation year and listing status are not encoded in an LLPIN.';
     return result;
   }
-  if (/^[A-Z]{3}/.test(value) && !/^[A-Z]{3}\d{4}$/.test(value)) {
-    result.kind = 'LLP';
-    if (value.length !== 7) result.errors.push(`LLPIN must contain 7 characters (3 letters followed by 4 digits); received ${value.length}.`);
-    else result.errors.push('LLPIN must contain exactly 3 letters followed by 4 digits.');
+  if (!/^[LU]/.test(value) && value.length !== 21) {
+    result.errors.push(
+      'Unrecognised identifier. Enter a CIN (21 characters) or an LLPIN (3 letters followed by 4 digits).'
+    );
     return result;
   }
-
+  
   result.kind = 'Company';
   if (value.length !== 21) result.errors.push(`CIN must contain exactly 21 characters; received ${value.length}.`);
   if (!/^[LU]/.test(value)) result.errors.push('The first character must be L (listed) or U (unlisted).');
